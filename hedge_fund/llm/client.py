@@ -88,7 +88,7 @@ def make_llm(
     timeout: float = 60.0,
     max_tokens: int = 4096,
     on_token: TokenListener = None,
-) -> ChatLLM:
+) -> LLMClient:
     """Build the client for a model id, routed by the registry's provider.
 
     The id comes from the caller, else HEDGE_FUND_LLM_MODEL, else DEFAULT_MODEL — the
@@ -96,6 +96,10 @@ def make_llm(
     environment variable, because that is the only thing the user can act on.
     """
     model = model or os.environ.get("HEDGE_FUND_LLM_MODEL") or DEFAULT_MODEL
+    if model == "codex-cli":
+        from hedge_fund.llm.codex_cli import CodexCLIClient
+
+        return CodexCLIClient(timeout=timeout, on_token=on_token)
     provider = provider_for(model)
     if provider is None:
         # Unlisted ids still work: a model newer than the registry should not

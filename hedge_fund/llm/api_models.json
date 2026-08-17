@@ -1,5 +1,10 @@
 [
   {
+    "display_name": "Codex CLI / ChatGPT login",
+    "model_name": "codex-cli",
+    "provider": "Codex CLI"
+  },
+  {
     "display_name": "Opus 5",
     "model_name": "claude-opus-5",
     "provider": "Anthropic"
