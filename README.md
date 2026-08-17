@@ -43,6 +43,21 @@ The app asks for keys the first time it needs them and saves them to `~/.hedge-f
 
 Keys exported in your shell always win over the saved file.
 
+### Codex CLI transport (this fork)
+
+This fork can run the investor agents through an existing Codex CLI ChatGPT
+login, so a separate LLM API key is not required. Install and sign in to Codex,
+then select `Codex CLI / ChatGPT login` in the model picker or set:
+
+```bash
+export HEDGE_FUND_LLM_MODEL=codex-cli
+```
+
+The transport invokes `codex exec` in ephemeral, read-only mode and constrains
+the final response to the signal schema. It only replaces the LLM transport;
+market-data access remains a separate concern. See
+[docs/CODEX_CLI.md](docs/CODEX_CLI.md) for the automation and safety contract.
+
 ## How to Run
 
 ### Interactive app
